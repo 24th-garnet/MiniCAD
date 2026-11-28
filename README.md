@@ -1568,3 +1568,22 @@ DWG、B-rep、外部参照。
 **国土交通省のCAD製図基準**に合わせる場合、レイヤ名は基準書の命名規則に従う必要があります。
 MiniCAD の画層名は編集できるので、基準書から正しい名前を起こしてプリセットにするのが筋です
 （推測で埋め込むと後で全部直すことになるため、現状は汎用的な名前にしてあります）。
+
+---
+
+## 関連リポジトリ
+
+内装の **撮影 → 可視化 → 作図 → 数量 → 見積** を分担する一連のツールです。
+
+| 段階 | リポジトリ | 内容 |
+|---|---|---|
+| 撮る | [InteriorCapture](https://github.com/24th-garnet/InteriorCapture) | LiDAR スキャン（`.mdr`）の仕様と 3DGS 復元 |
+| 見る | [CaptureVisualizer](https://github.com/24th-garnet/CaptureVisualizer) | スキャンを一覧・平面図・3D で確認し、家具を動かす |
+| 描く | **MiniCAD** | 間取り作図。JIS 製図規格・DXF 双方向・幾何拘束・3D 表示 **（このリポジトリ）** |
+| 揃える | [TemplateMaker](https://github.com/24th-garnet/TemplateMaker) | 公開 3D アセットから家具セットを組む |
+| 拾う | [QuantityTakeoff](https://github.com/24th-garnet/QuantityTakeoff) | 図面とスキャンの実測から内装の数量を拾う |
+| 積む | [InteriorEstimation](https://github.com/24th-garnet/InteriorEstimation) | 数量と単価から見積りを組む |
+
+## ライセンス
+
+[MIT](LICENSE)
