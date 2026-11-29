@@ -67,7 +67,7 @@ cad.destroy();           // DOM からも window からも痕跡を消す
 | **ウォークスルーで歩き回ること**（立つ・見回す・床をクリックして移る・2D に現在地） | **MiniCAD** |
 | **ウォークスルーの録画・動画生成** | **ホスト** |
 | 写実レンダリング・AI・usdz/IGES/STEP の変換 | **ホスト側のサービス** |
-| 単価・歩掛り・諸経費・消費税 | [QuantityTakeoff][qt] / [InteriorEstimation][ie] |
+| 単価・歩掛り・諸経費・消費税 | [interior-estimating][ie] |
 
 **MiniCAD は数量を拾わない。金額も出さない。** 幾何を知っているのはこちらだけなので
 数にして渡すが、開口を差し引くかどうかも、どの仕上げを当てるかも積算の規約で、
@@ -174,7 +174,7 @@ interface Capabilities {
 | | |
 |---|---|
 | シーン JSON | `serialize(scene)`。保存はホスト |
-| 実測 JSON | `sceneToMeasures(scene, rooms, { planId })` → `mdr-measures-1`。**全部の階**。部屋ごとに `level: { id, name, floor_z }` を名乗る。[QuantityTakeoff][qt] が読む |
+| 実測 JSON | `sceneToMeasures(scene, rooms, { planId })` → `mdr-measures-1`。**全部の階**。部屋ごとに `level: { id, name, floor_z }` を名乗る。[interior-estimating][ie] が読む |
 | DXF | `sceneToDxf(...)`。R12、mm 1:1。Jw_cad 用の Shift-JIS も。**作業中の階だけ** |
 | SVG | `sceneToSvg(...)`。用紙枠を出していれば実寸。**作業中の階だけ** |
 | 立面図 | `sceneToElevations(scene)` → SVG。画面からは「立面ビュー」1 ボタン＋選択 |
@@ -290,5 +290,4 @@ MiniCAD の見た目になっていました**。
 取りません。プロモードの画面に出すほうには `tests/mode.test.ts` を付けて、
 行を足し引きすると落ちるようにしました。
 
-[qt]: https://github.com/24th-garnet/QuantityTakeoff
-[ie]: https://github.com/24th-garnet/InteriorEstimation
+[ie]: https://github.com/24th-garnet/interior-estimating

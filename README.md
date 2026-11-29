@@ -1,5 +1,10 @@
 # MiniCAD
 
+> **後継は [floorplan-cad](https://github.com/24th-garnet/floorplan-cad) です。**
+> こちらは組み込み先が SHA で固定して参照しているため、**凍結して残して
+> あります**。新しく使い始めるなら後継のほうを見てください。
+> （後継は private です。見られない場合は作者まで）
+
 間取り作図に特化した、小さな CAD 風 Web アプリ。Vite + TypeScript + Canvas 2D のみで、
 実行時の依存ライブラリはゼロ。
 
@@ -41,7 +46,7 @@ npm run build      # 型チェック + 本番ビルド
 | **画層** | 壁・建具・家具・寸法・室名などに分かれ、表示/線種/線の太さを切り替えられる |
 | **用紙枠・表題欄** | JIS Z 8311 の輪郭線と表題欄。画面にも出せる。尺度と用紙の設定がここで初めて意味を持つ |
 | **保存** | JSON（自動保存あり）/ SVG / **DXF (R12)** 書き出し（Jw_cad 用の Shift-JIS も）/ 実寸での印刷 |
-| **数量** | 部屋ごとの床・天井・壁の面積、周長、開口、員数を**実測 JSON** で書き出し。[QuantityTakeoff](https://github.com/24th-garnet/QuantityTakeoff) が食べて見積りの数量にします |
+| **数量** | 部屋ごとの床・天井・壁の面積、周長、開口、員数を**実測 JSON** で書き出し。[interior-estimating](https://github.com/24th-garnet/interior-estimating) が食べて見積りの数量にします |
 
 ## CAD らしさの中身
 
@@ -1545,8 +1550,7 @@ MiniCAD は**単体で動く作図エディタ**であると同時に、業務�
 - **認証・案件・権限・コメントの本文・ライブラリや素材のマスタはホストの持ち物。**
   MiniCAD はカタログを受け取って挿入し、コメントは**アンカーだけ**を持ちます
 - **数量は渡しますが、金額は出しません。** 解決済みの幾何を `mdr-measures-1` で書き出し、
-  単価と積算は [QuantityTakeoff](https://github.com/24th-garnet/QuantityTakeoff) と
-  [InteriorEstimation](https://github.com/24th-garnet/InteriorEstimation) が持ちます
+  単価と積算は [interior-estimating](https://github.com/24th-garnet/interior-estimating) が持ちます
 - **写実レンダリング・AI・usdz/IGES/STEP の変換は射程外。** 実行時の依存ライブラリなし、
   という方針と正面衝突するためで、入出力の形だけを決めます
 
@@ -1573,16 +1577,17 @@ MiniCAD の画層名は編集できるので、基準書から正しい名前を
 
 ## 関連リポジトリ
 
-内装の **撮影 → 可視化 → 作図 → 数量 → 見積** を分担する一連のツールです。
+内装の **測る → 描く → 揃える → 積算する** を分担する、独立した 4 本です。
+どれも単体で clone して使えます。
 
 | 段階 | リポジトリ | 内容 |
 |---|---|---|
-| 撮る | [InteriorCapture](https://github.com/24th-garnet/InteriorCapture) | LiDAR スキャン（`.mdr`）の仕様と 3DGS 復元 |
-| 見る | [CaptureVisualizer](https://github.com/24th-garnet/CaptureVisualizer) | スキャンを一覧・平面図・3D で確認し、家具を動かす |
-| 描く | **MiniCAD** | 間取り作図。JIS 製図規格・DXF 双方向・幾何拘束・3D 表示 **（このリポジトリ）** |
-| 揃える | [TemplateMaker](https://github.com/24th-garnet/TemplateMaker) | 公開 3D アセットから家具セットを組む |
-| 拾う | [QuantityTakeoff](https://github.com/24th-garnet/QuantityTakeoff) | 図面とスキャンの実測から内装の数量を拾う |
-| 積む | [InteriorEstimation](https://github.com/24th-garnet/InteriorEstimation) | 数量と単価から見積りを組む |
+| 測る | [scan-to-floorplan](https://github.com/24th-garnet/scan-to-floorplan) | LiDAR スキャンから間取り図（SVG/DXF）と実測値を起こす |
+| 描く | [floorplan-cad](https://github.com/24th-garnet/floorplan-cad) | 間取り作図。JIS 製図規格・DXF 双方向・幾何拘束・3D 表示 **（このリポジトリの後継）** |
+| 揃える | [furniture-sets](https://github.com/24th-garnet/furniture-sets) | 公開 3D カタログから素材を揃え、家具セットを組む |
+| 積算する | [interior-estimating](https://github.com/24th-garnet/interior-estimating) | 実測と単価表から数量を拾い、見積書を組む |
+
+**いずれも private です。** 見られない場合は作者まで。
 
 ## ライセンス
 
